@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-822-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8220",
+  "ontologySha256": "967ef8b2b4c3c13fa7f8a1d5a2543613723ccef9d783bc9af9eae8ed4a2638dc",
+  "ontologyMetadataSha256": "21896afd58973ed05e3d528fe31e92d92ba51114c6d9e0f015d9048d3a124457",
+  "sdkTreeSha256": "1115f6f0f7a6c17fdd6e97b693aa5ed8306969516d7127ee97602d9978bc5494",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e65d719e338ed0dc15f4917345cb0be67adda3d6b4af4e5de9e7a3327d3b5657"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "036fb04c3785096c69b6aba858c7c26effc878e17d5d6d655b4748f92a4af407"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5fda2bc862fa5cdb413289f5abb8127561fd9d332e5e00cb924ad4bad3177d08"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceRolloutPhase.ts",
+      "sha256": "d436754d011a1ff9b1da910be9b4c7ce9bcb6de9efb3948c2a3f5ec25007bd0f"
+    },
+    {
+      "path": "sdk/ontology/actions/completeQualityReview.ts",
+      "sha256": "f5f119d57358981a22a5c8d668945176997b0f7f136dcec55489633e9f2a6f77"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateTriageSession.ts",
+      "sha256": "15d25c05127b41d1a4cc9e5e1d879c8907397c94dcd5660aa374f9569da9d0c5"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDisputeReferral.ts",
+      "sha256": "486baf36bb47e306ef570585b5c4985f234b3d1c6a930d203780ca78115cd6bf"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAgent.ts",
+      "sha256": "f2d20a8df3ae828ec36cee2b542da8a05b543be7e0d9c022f89dae03f2830e39"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCampaignScope.ts",
+      "sha256": "bed7fdb2bc89418230683f45cbe8222901c1cac99aa31f022c0a2664d94a2866"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "22db9ecbd3a07dfcbe861954b81ef2782c9ae07ec60dd89c12445b80f16285d0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "39ea94cad780ceda510e9f793df4d87e1c9d515fd10a694b261a2d2926f4426e"
+    },
+    {
+      "path": "sdk/ontology/objects/AgentRegistration.ts",
+      "sha256": "a8b222b4de3e722a7802947ac155786028906f29a6c54e54648d213a84f8fb38"
+    },
+    {
+      "path": "sdk/ontology/objects/CampaignDefinition.ts",
+      "sha256": "24156402882ee508eb17efdf0c557722e57bcef8adda80ddd02e6080029db424"
+    },
+    {
+      "path": "sdk/ontology/objects/DataHandlingScope.ts",
+      "sha256": "990d0b6abd4e6f265fdbbda8ba1c0f7b9f454873b2a654dcdfa8fc9c301d77f7"
+    },
+    {
+      "path": "sdk/ontology/objects/DisputeReferral.ts",
+      "sha256": "844dc875221b65c2b704b53351bb3393c5278d29975dc5db9195ab759ece633c"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityRecord.ts",
+      "sha256": "e3f11b050b791e65226a0c0815bf3464b93fad49a9d2d8f6d38fc130c97a0082"
+    },
+    {
+      "path": "sdk/ontology/objects/TriageSession.ts",
+      "sha256": "f7cdd7a7236cef71f4af5e5207fdb2f37df71e717a56e3bd32fe903864d8e229"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

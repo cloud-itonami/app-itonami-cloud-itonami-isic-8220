@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8220
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.callcentreoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8220")
+  (:iri-base "https://itonami.cloud/ns/call-centre-operations#")
+
+  (class :call-centre-operations/AgentRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/agentId :call-centre-operations/agentType :call-centre-operations/registrationTimestamp :call-centre-operations/trainingCompleted :call-centre-operations/activeSessionCount])
+    (:invariant "The advisor must never finalize a data-privacy-compliance decision; it may only propose for governor adjudication.")
+    (:meaning "Pre-governance advisory layer that proposes operations and evaluates feasibility before governor review."))
+
+  (class :call-centre-operations/DataHandlingScope
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/scopeId :call-centre-operations/dataCategory :call-centre-operations/complianceLevel :call-centre-operations/scopeExcluded :call-centre-operations/lastAuditTimestamp])
+    (:invariant "Governor checks are permanent and un-overridable: campaign-unverified, effect-not-propose, and combined closed-op-allowlist + scope-exclusio")
+    (:meaning "Enforcement layer with three HARD, permanent, un-overridable checks that gate all proposed operations."))
+
+  (class :call-centre-operations/TriageSession
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/sessionId :call-centre-operations/channelType :call-centre-operations/triageOutcome :call-centre-operations/confidenceScore :call-centre-operations/handoffTimestamp])
+    (:invariant "A campaign cannot advance to phase N+1 unless all phase N checks have passed and the campaign is verified.")
+    (:meaning "Phased deployment gate (0-3) that controls campaign progression through staged verification."))
+
+  (class :call-centre-operations/QualityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/recordId :call-centre-operations/evaluationScore :call-centre-operations/complianceCheckPassed :call-centre-operations/coachingNotes :call-centre-operations/reviewTimestamp])
+    (:invariant "A referral carrying a verdict must be refused; neither party may decide the dispute outcome unilaterally.")
+    (:meaning "Marketplace referral contract that converts support contacts into disputes without unilateral verdict attachment."))
+
+  (class :call-centre-operations/CampaignDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/campaignId :call-centre-operations/campaignType :call-centre-operations/rolloutPhase :call-centre-operations/campaignVerified :call-centre-operations/closedOpAllowlist])
+    (:invariant "All physics simulations must use the pinned kotoba.robotics process-physics solvers with deterministic probe outputs.")
+    (:meaning "Process-physics solver specification that models call-centre operational dynamics and resource constraints."))
+
+  (class :call-centre-operations/DisputeReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:call-centre-operations/DomainGovernedArtifact])
+    (:primary-key :call-centre-operations/entityId)
+    (:required [:call-centre-operations/entityId :call-centre-operations/referralId :call-centre-operations/sourceSessionId :call-centre-operations/referralStatus :call-centre-operations/verdictAttached :call-centre-operations/referralTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A referral record that converts a support contact into a formal dispute without unilateral decision-making by either party."))
+
+  (relation :call-centre-operations/agentAssignedToSession
+    (:from :call-centre-operations/AgentRegistration)
+    (:to :call-centre-operations/TriageSession)
+    (:foreign-key :call-centre-operations/entityId))
+
+  (relation :call-centre-operations/sessionEvaluatedByRecord
+    (:from :call-centre-operations/TriageSession)
+    (:to :call-centre-operations/QualityRecord)
+    (:foreign-key :call-centre-operations/entityId))
+
+  (relation :call-centre-operations/campaignGovernsScope
+    (:from :call-centre-operations/CampaignDefinition)
+    (:to :call-centre-operations/DataHandlingScope)
+    (:foreign-key :call-centre-operations/entityId))
+
+  (relation :call-centre-operations/sessionTriggeredReferral
+    (:from :call-centre-operations/TriageSession)
+    (:to :call-centre-operations/DisputeReferral)
+    (:foreign-key :call-centre-operations/entityId))
+
+  (relation :call-centre-operations/agentCoveredByScope
+    (:from :call-centre-operations/DataHandlingScope)
+    (:to :call-centre-operations/AgentRegistration)
+    (:foreign-key :call-centre-operations/entityId))
+
+  (action :call-centre-operations/register-agent
+    (:target :call-centre-operations/AgentRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new human or robotics-assisted agent into the call-centre operations system with initial training status."))
+
+  (action :call-centre-operations/verify-campaign-scope
+    (:target :call-centre-operations/CampaignDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the three HARD permanent checks (campaign-unverified, effect-not-propose, scope-exclusion scan) to validate a campaign against its governed data-handling scopes."))
+
+  (action :call-centre-operations/escalate-triage-session
+    (:target :call-centre-operations/TriageSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a robotics-assisted triage session to a human agent when confidence falls below threshold or customer requests human contact."))
+
+  (action :call-centre-operations/complete-quality-review
+    (:target :call-centre-operations/QualityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a quality-assurance evaluation for a contact session, recording compliance check results and coaching feedback."))
+
+  (action :call-centre-operations/initiate-dispute-referral
+    (:target :call-centre-operations/DisputeReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a dispute referral from a support contact session, enforcing the referral contract that refuses any referral carrying a verdict."))
+
+  (action :call-centre-operations/advance-rollout-phase
+    (:target :call-centre-operations/CampaignDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a campaign through the 0-3 rollout-phase gate, requiring all prior phase checks to pass before progression."))
+
+)
