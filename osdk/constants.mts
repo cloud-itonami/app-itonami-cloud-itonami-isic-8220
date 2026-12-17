@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8220" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-822-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.callcentreoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8220" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8220" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Call Centre Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 8220 call-centre service operations covering agent registration, data-handling scope management, robotics-assisted triage, and quality-assurance governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/call-centre-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8220 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8220: cloud-itonami-8220" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8220ToRepositoryAnchor",
+    "fromObject": "Isic8220SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8220ToCanonicalParent",
+    "fromObject": "Isic8220SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8220-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AgentRegistration": "entityId",
-  "DataHandlingScope": "entityId",
-  "TriageSession": "entityId",
-  "QualityRecord": "entityId",
-  "CampaignDefinition": "entityId",
-  "DisputeReferral": "entityId"
+  "Isic8220SchemeEntry": "schemeEntryId",
+  "Isic8220ConceptNode": "conceptNodeId",
+  "Isic8220CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8220Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-agent": {
-    "objectType": "AgentRegistration",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8220SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-campaign-scope": {
-    "objectType": "CampaignDefinition",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic8220ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-triage-session": {
-    "objectType": "TriageSession",
-    "primaryKey": "entityId"
-  },
-  "complete-quality-review": {
-    "objectType": "QualityRecord",
-    "primaryKey": "entityId"
-  },
-  "initiate-dispute-referral": {
-    "objectType": "DisputeReferral",
-    "primaryKey": "entityId"
-  },
-  "advance-rollout-phase": {
-    "objectType": "CampaignDefinition",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8220CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
