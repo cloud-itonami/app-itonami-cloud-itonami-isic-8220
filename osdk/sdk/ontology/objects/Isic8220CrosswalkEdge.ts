@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AgentRegistration } from './AgentRegistration.js';
-import type { QualityRecord } from './QualityRecord.js';
-import type { DisputeReferral } from './DisputeReferral.js';
+import type { Isic8220ConceptNode } from './Isic8220ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TriageSession {
+export namespace Isic8220CrosswalkEdge {
   export type PropertyKeys =
-    | 'channelType'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handoffTimestamp'
-    | 'sessionId'
-    | 'triageOutcome'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedAgent: $SingleLinkAccessor<AgentRegistration>;
-    readonly qualityRecords: QualityRecord.ObjectSet;
-    readonly triggeredReferrals: DisputeReferral.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8220ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChannelType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace TriageSession {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +82,33 @@ export namespace TriageSession {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriageOutcome'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly triageOutcome: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace TriageSession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TriageSession, TriageSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8220CrosswalkEdge, Isic8220CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TriageSession.Props = keyof TriageSession.Props,
-  > = $Osdk.Instance<TriageSession, OPTIONS, K>;
+    K extends keyof Isic8220CrosswalkEdge.Props = keyof Isic8220CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8220CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TriageSession.Props = keyof TriageSession.Props,
+    K extends keyof Isic8220CrosswalkEdge.Props = keyof Isic8220CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TriageSession extends $ObjectTypeDefinition {
+export interface Isic8220CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TriageSession';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8220CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TriageSession.ObjectSet;
-    props: TriageSession.Props;
-    linksType: TriageSession.Links;
-    strictProps: TriageSession.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TriageSession';
-    description: 'A robotics-assisted first-line voice or chat triage session that screens and routes customer contact before human-agent handoff.';
-    displayName: 'Triage Session';
+    objectSet: Isic8220CrosswalkEdge.ObjectSet;
+    props: Isic8220CrosswalkEdge.Props;
+    linksType: Isic8220CrosswalkEdge.Links;
+    strictProps: Isic8220CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8220CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8220 concepts to external registries.';
+    displayName: 'ISIC-8220 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,30 @@ export interface TriageSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedAgent: $ObjectMetadata.Link<AgentRegistration, false>;
-      qualityRecords: $ObjectMetadata.Link<QualityRecord, true>;
-      triggeredReferrals: $ObjectMetadata.Link<DisputeReferral, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8220ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChannelType'
+       *   display name: 'CanonicalTargetId'
        */
-      channelType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +193,15 @@ export interface TriageSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +217,33 @@ export interface TriageSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffTimestamp'
+       *   display name: 'MappingRelation'
        */
-      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriageOutcome'
+       *   display name: 'RepositoryAnchorId'
        */
-      triageOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface TriageSession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TriageSession';
+    rid: 'ri.Isic8220CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TriageSession = {
+export const Isic8220CrosswalkEdge = {
   type: 'object',
-  apiName: 'TriageSession',
+  apiName: 'Isic8220CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TriageSession',
+    rid: 'ri.Isic8220CrosswalkEdge',
   },
-} satisfies TriageSession & { internalDoNotUseMetadata: { rid: string } } as TriageSession;
+} satisfies Isic8220CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8220CrosswalkEdge;
